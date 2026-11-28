@@ -1,6 +1,6 @@
 package com.project.petvitta.service.chat;
 
-import com.project.petvitta.dto.AvaliacaoChatbotDTO;
+import com.project.petvitta.dto.chat.AvaliacaoChatbotDTO;
 import com.project.petvitta.model.chat.Conversa;
 import com.project.petvitta.model.chat.Mensagem;
 import com.project.petvitta.repository.chat.ConversaRepository;
@@ -10,7 +10,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,7 +27,6 @@ public class ConversaService {
     }
 
     public Conversa buscarOuCriar(Long clienteId) {
-
         Optional<Conversa> conversaOpcional = conversaRepository.findByClienteId(clienteId);
 
         if (conversaOpcional.isPresent()) {
@@ -61,7 +59,6 @@ public class ConversaService {
     }
 
     public List<Mensagem> buscarMensagens(Long conversaId) {
-
         List<Mensagem> mensagens = mensagemRepository.findByConversaIdOrderByDataEnvioAsc(conversaId);
 
         return mensagens;

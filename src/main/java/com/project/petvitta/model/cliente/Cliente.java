@@ -1,7 +1,6 @@
 package com.project.petvitta.model.cliente;
 
 import com.project.petvitta.model.carrinho.Carrinho;
-import com.project.petvitta.model.cliente.Cupom;
 import com.project.petvitta.model.dominio.AtivarMotivo;
 import com.project.petvitta.model.dominio.Genero;
 import com.project.petvitta.model.dominio.InativarMotivo;

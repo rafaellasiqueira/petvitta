@@ -35,7 +35,7 @@ public class VariacaoProduto {
     private Produto produto;
 
     public String getStatusEstoque() {
-        if (estoqueAtual == 0) {
+        if (estoqueAtual <= 0) {
             return "Esgotado";
         }
 

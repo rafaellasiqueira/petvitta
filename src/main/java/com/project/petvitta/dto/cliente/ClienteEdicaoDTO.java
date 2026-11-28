@@ -1,4 +1,4 @@
-package com.project.petvitta.dto;
+package com.project.petvitta.dto.cliente;
 
 import jakarta.validation.constraints.*;
 import lombok.Getter;

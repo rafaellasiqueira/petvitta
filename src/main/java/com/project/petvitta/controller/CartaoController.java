@@ -1,6 +1,6 @@
 package com.project.petvitta.controller;
 
-import com.project.petvitta.dto.CartaoDTO;
+import com.project.petvitta.dto.cliente.CartaoDTO;
 import com.project.petvitta.service.cliente.CartaoService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;

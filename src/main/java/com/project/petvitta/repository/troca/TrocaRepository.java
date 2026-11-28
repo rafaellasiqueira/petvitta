@@ -1,6 +1,5 @@
 package com.project.petvitta.repository.troca;
 
-import com.project.petvitta.model.pedido.Pedido;
 import com.project.petvitta.model.troca.Troca;
 import org.springframework.data.jpa.repository.JpaRepository;
 

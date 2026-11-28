@@ -1,6 +1,5 @@
 package com.project.petvitta.model.pedido;
 
-import com.project.petvitta.model.cliente.Cartao;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

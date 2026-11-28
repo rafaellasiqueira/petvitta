@@ -3,7 +3,6 @@ package com.project.petvitta.model.troca;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.cliente.Notificacao;
 import com.project.petvitta.model.dominio.MotivoTroca;
-import com.project.petvitta.model.dominio.StatusPedido;
 import com.project.petvitta.model.dominio.StatusTroca;
 import com.project.petvitta.model.pedido.Pedido;
 import jakarta.persistence.*;

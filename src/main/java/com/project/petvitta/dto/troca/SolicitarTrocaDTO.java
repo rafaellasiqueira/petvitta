@@ -1,4 +1,4 @@
-package com.project.petvitta.dto;
+package com.project.petvitta.dto.troca;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

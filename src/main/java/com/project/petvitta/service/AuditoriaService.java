@@ -2,7 +2,6 @@ package com.project.petvitta.service;
 
 import com.project.petvitta.model.Auditoria;
 import com.project.petvitta.repository.AuditoriaRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 

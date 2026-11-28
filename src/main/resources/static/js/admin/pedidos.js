@@ -72,7 +72,6 @@ document.querySelectorAll(".btn-detalhes").forEach(function(botao) {
         document.getElementById("secaoAprovacao").style.display = "none";
         document.getElementById("secaoPrevisao").style.display = "none";
         document.getElementById("secaoEntrega").style.display = "none";
-        document.getElementById("secaoCancelamento").style.display = "none";
         document.getElementById("secaoReprovacao").style.display = "none";
 
         if (this.dataset.status === "Aprovada") {

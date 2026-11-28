@@ -1,6 +1,10 @@
 package com.project.petvitta.controller;
 
-import com.project.petvitta.dto.*;
+import com.project.petvitta.dto.cliente.AlterarSenhaDTO;
+import com.project.petvitta.dto.cliente.ClienteCadastroDTO;
+import com.project.petvitta.dto.cliente.ClienteEdicaoDTO;
+import com.project.petvitta.dto.cliente.FinalizarCompraDTO;
+import com.project.petvitta.dto.troca.SolicitarTrocaDTO;
 import com.project.petvitta.model.carrinho.Carrinho;
 import com.project.petvitta.model.carrinho.ItemCarrinho;
 import com.project.petvitta.model.chat.Conversa;
@@ -33,7 +37,6 @@ public class ClienteController {
     private final ClienteService clienteService;
     private final EnderecoService enderecoService;
     private final CartaoService cartaoService;
-    private final ProdutoService produtoService;
     private final CupomService cupomService;
     private final CarrinhoService carrinhoService;
     private final PedidoService pedidoService;
@@ -45,15 +48,16 @@ public class ClienteController {
             ClienteService clienteService,
             EnderecoService enderecoService,
             CartaoService cartaoService,
-            ProdutoService produtoService,
             CupomService cupomService,
             CarrinhoService carrinhoService,
-            PedidoService pedidoService, TrocaService trocaService, NotificacaoService notificacaoService, ConversaService conversaService
+            PedidoService pedidoService,
+            TrocaService trocaService,
+            NotificacaoService notificacaoService,
+            ConversaService conversaService
     ) {
         this.clienteService = clienteService;
         this.enderecoService = enderecoService;
         this.cartaoService = cartaoService;
-        this.produtoService = produtoService;
         this.cupomService = cupomService;
         this.carrinhoService = carrinhoService;
         this.pedidoService = pedidoService;

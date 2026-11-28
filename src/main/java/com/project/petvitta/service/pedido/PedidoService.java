@@ -1,7 +1,7 @@
 package com.project.petvitta.service.pedido;
 
-import com.project.petvitta.dto.FinalizarCompraDTO;
-import com.project.petvitta.dto.HistoricoCompraDTO;
+import com.project.petvitta.dto.cliente.FinalizarCompraDTO;
+import com.project.petvitta.dto.chat.HistoricoCompraDTO;
 import com.project.petvitta.model.carrinho.Carrinho;
 import com.project.petvitta.model.carrinho.ItemCarrinho;
 import com.project.petvitta.model.cliente.Cliente;
@@ -10,15 +10,11 @@ import com.project.petvitta.model.cliente.Endereco;
 import com.project.petvitta.model.dominio.StatusPedido;
 import com.project.petvitta.model.pedido.*;
 import com.project.petvitta.repository.carrinho.CarrinhoRepository;
-import com.project.petvitta.repository.cliente.CartaoRepository;
 import com.project.petvitta.repository.cliente.ClienteRepository;
-import com.project.petvitta.repository.cliente.CupomRepository;
 import com.project.petvitta.repository.cliente.EnderecoRepository;
 import com.project.petvitta.repository.dominio.StatusPedidoRepository;
-import com.project.petvitta.repository.dominio.TipoCupomRepository;
 import com.project.petvitta.repository.pedido.*;
 import com.project.petvitta.repository.troca.TrocaRepository;
-import com.project.petvitta.service.ProdutoService;
 import com.project.petvitta.service.cliente.CupomService;
 import jakarta.servlet.http.HttpSession;
 
@@ -40,56 +36,43 @@ public class PedidoService {
 
     private final PedidoRepository pedidoRepository;
     private final ItemPedidoRepository itemPedidoRepository;
-    private final PagamentoRepository pagamentoRepository;
     private final CarrinhoRepository carrinhoRepository;
     private final ClienteRepository clienteRepository;
     private final EnderecoRepository enderecoRepository;
-    private final CupomRepository cupomRepository;
-    private final CartaoRepository cartaoRepository;
     private final StatusPedidoRepository statusPedidoRepository;
-    private final TipoCupomRepository tipoCupomRepository;
-    private final CartaoCompraRepository cartaoCompraRepository;
     private final EnderecoCompraRepository enderecoCompraRepository;
     private final FreteService freteService;
     private final CupomService cupomService;
     private final PagamentoService pagamentoService;
     private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(2);
     private final VerificacaoCompraService verificacaoCompraService;
-    private final ProdutoService produtoService;
     private final TrocaRepository trocaRepository;
 
     public PedidoService(
             PedidoRepository pedidoRepository,
             ItemPedidoRepository itemPedidoRepository,
-            PagamentoRepository pagamentoRepository,
             CarrinhoRepository carrinhoRepository,
             ClienteRepository clienteRepository,
             EnderecoRepository enderecoRepository,
-            CupomRepository cupomRepository,
-            CartaoRepository cartaoRepository,
             StatusPedidoRepository statusPedidoRepository,
-            TipoCupomRepository tipoCupomRepository,
-            CartaoCompraRepository cartaoCompraRepository,
-            EnderecoCompraRepository enderecoCompraRepository, FreteService freteService, CupomService cupomService, PagamentoService pagamentoService, VerificacaoCompraService verificacaoCompraService, ProdutoService produtoService, TrocaRepository trocaRepository
+            EnderecoCompraRepository enderecoCompraRepository,
+            FreteService freteService, CupomService cupomService,
+            PagamentoService pagamentoService,
+            VerificacaoCompraService verificacaoCompraService,
+            TrocaRepository trocaRepository
 
     ) {
         this.pedidoRepository = pedidoRepository;
         this.itemPedidoRepository = itemPedidoRepository;
-        this.pagamentoRepository = pagamentoRepository;
         this.carrinhoRepository = carrinhoRepository;
         this.clienteRepository = clienteRepository;
         this.enderecoRepository = enderecoRepository;
-        this.cupomRepository = cupomRepository;
-        this.cartaoRepository = cartaoRepository;
         this.statusPedidoRepository = statusPedidoRepository;
-        this.tipoCupomRepository = tipoCupomRepository;
-        this.cartaoCompraRepository = cartaoCompraRepository;
         this.enderecoCompraRepository = enderecoCompraRepository;
         this.freteService = freteService;
         this.cupomService = cupomService;
         this.pagamentoService = pagamentoService;
         this.verificacaoCompraService = verificacaoCompraService;
-        this.produtoService = produtoService;
         this.trocaRepository = trocaRepository;
     }
 

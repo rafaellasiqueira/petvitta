@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
     List<Produto> findByAtivoTrue();
+    List<Produto> findByAtivoTrueAndVariacoes_EstoqueAtualGreaterThan(int estoque);
 }

@@ -3,7 +3,6 @@ package com.project.petvitta.controller;
 import com.project.petvitta.model.chat.Conversa;
 import com.project.petvitta.model.chat.Mensagem;
 import com.project.petvitta.model.produto.Produto;
-import com.project.petvitta.service.CarrinhoService;
 import com.project.petvitta.service.chat.ConversaService;
 import com.project.petvitta.service.cliente.ClienteService;
 import com.project.petvitta.service.cliente.NotificacaoService;
@@ -23,19 +22,17 @@ public class ProdutoController {
 
     private final ProdutoService produtoService;
     private final ClienteService clienteService;
-    private final CarrinhoService carrinhoService;
     private final NotificacaoService notificacaoService;
     private final ConversaService conversaService;
 
     public ProdutoController(
             ProdutoService produtoService,
             ClienteService clienteService,
-            CarrinhoService carrinhoService,
-            NotificacaoService notificacaoService, ConversaService conversaService
+            NotificacaoService notificacaoService,
+            ConversaService conversaService
     ) {
         this.produtoService = produtoService;
         this.clienteService = clienteService;
-        this.carrinhoService = carrinhoService;
         this.notificacaoService = notificacaoService;
         this.conversaService = conversaService;
     }

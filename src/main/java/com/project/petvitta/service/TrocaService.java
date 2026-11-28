@@ -1,9 +1,9 @@
 package com.project.petvitta.service;
 
-import com.project.petvitta.dto.ItemRetornoEstoqueDTO;
-import com.project.petvitta.dto.ItemTrocaDTO;
-import com.project.petvitta.dto.RetornoEstoqueDTO;
-import com.project.petvitta.dto.SolicitarTrocaDTO;
+import com.project.petvitta.dto.troca.ItemRetornoEstoqueDTO;
+import com.project.petvitta.dto.troca.ItemTrocaDTO;
+import com.project.petvitta.dto.troca.RetornoEstoqueDTO;
+import com.project.petvitta.dto.troca.SolicitarTrocaDTO;
 import com.project.petvitta.model.cliente.Cupom;
 import com.project.petvitta.model.cliente.Notificacao;
 import com.project.petvitta.model.dominio.MotivoTroca;

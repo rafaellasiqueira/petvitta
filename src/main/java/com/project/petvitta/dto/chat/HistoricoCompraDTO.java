@@ -1,4 +1,4 @@
-package com.project.petvitta.dto;
+package com.project.petvitta.dto.chat;
 
 import lombok.Getter;
 import lombok.Setter;

@@ -1,9 +1,9 @@
 package com.project.petvitta.service.cliente;
 
-import com.project.petvitta.dto.CartaoDTO;
-import com.project.petvitta.dto.ClienteCadastroDTO;
-import com.project.petvitta.dto.ClienteEdicaoDTO;
-import com.project.petvitta.dto.AlterarSenhaDTO;
+import com.project.petvitta.dto.cliente.CartaoDTO;
+import com.project.petvitta.dto.cliente.ClienteCadastroDTO;
+import com.project.petvitta.dto.cliente.ClienteEdicaoDTO;
+import com.project.petvitta.dto.cliente.AlterarSenhaDTO;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.dominio.AtivarMotivo;
 import com.project.petvitta.model.dominio.Genero;
@@ -71,9 +71,7 @@ public class ClienteService {
         return ativarMotivoRepository.findAllByOrderByIdAsc();
     }
 
-
     public Cliente realizarLogin(String email, String senha) {
-
         Optional<Cliente> clienteOptional = clienteRepository.findByEmail(email);
 
         if (clienteOptional.isEmpty()) {

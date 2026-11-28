@@ -1,6 +1,6 @@
 package com.project.petvitta.service.cliente;
 
-import com.project.petvitta.dto.EnderecoDTO;
+import com.project.petvitta.dto.cliente.EnderecoDTO;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.cliente.Endereco;
 import com.project.petvitta.model.dominio.Estado;

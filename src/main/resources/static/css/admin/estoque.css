@@ -83,7 +83,6 @@
     border-color: #B8C7C3;
 }
 
-/* Quando dois inputs fica na mesma linha */
 .linha-inputs {
     display: flex;
     gap: 12px;

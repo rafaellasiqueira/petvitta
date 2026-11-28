@@ -505,8 +505,6 @@ public class RecomendacaoService {
         return tipoCadastrado.equals(tipoInformado);
     }
 
-
-
     private boolean compativel(Produto p, String especie, String porte, String faixa, String gluten) {
 
         if (especie != null && p.getEspecies().stream()

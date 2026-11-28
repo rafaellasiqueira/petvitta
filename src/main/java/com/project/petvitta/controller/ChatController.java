@@ -1,11 +1,10 @@
 
 package com.project.petvitta.controller;
 
-import com.project.petvitta.dto.AvaliacaoChatbotDTO;
-import com.project.petvitta.dto.HistoricoCompraDTO;
+import com.project.petvitta.dto.chat.AvaliacaoChatbotDTO;
+import com.project.petvitta.dto.chat.HistoricoCompraDTO;
 import com.project.petvitta.model.chat.Conversa;
 import com.project.petvitta.model.chat.Mensagem;
-import com.project.petvitta.service.ProdutoService;
 import com.project.petvitta.service.chat.ConversaService;
 import com.project.petvitta.service.chat.GeminiService;
 import com.project.petvitta.service.pedido.PedidoService;
@@ -22,20 +21,17 @@ public class ChatController {
     private final GeminiService geminiService;
     private final PedidoService pedidoService;
     private final ConversaService conversaService;
-    private final ProdutoService produtoService;
     private final RecomendacaoService recomendacaoService;
 
     public ChatController(
             GeminiService geminiService,
             PedidoService pedidoService,
             ConversaService conversaService,
-            ProdutoService produtoService,
             RecomendacaoService recomendacaoService
     ) {
         this.geminiService = geminiService;
         this.pedidoService = pedidoService;
         this.conversaService = conversaService;
-        this.produtoService = produtoService;
         this.recomendacaoService = recomendacaoService;
     }
 
@@ -68,18 +64,6 @@ public class ChatController {
                     mensagemChat.mensagem(),
                     mensagens
             );
-
-            System.out.println("\n========== DADOS IDENTIFICADOS NA BUSCA ==========");
-            System.out.println("Mensagem recebida: " + mensagemChat.mensagem());
-            System.out.println("Categoria: " + busca[0]);
-            System.out.println("Tipo: " + busca[1]);
-            System.out.println("Esclarecer: " + busca[2]);
-            System.out.println("Espécie: " + busca[3]);
-            System.out.println("Porte: " + busca[4]);
-            System.out.println("Faixa etária: " + busca[5]);
-            System.out.println("Glúten: " + busca[6]);
-            System.out.println("Produto: " + busca[7]);
-            System.out.println("==================================================\n");
 
             String categoria = busca[0];
             String tipo = busca[1];

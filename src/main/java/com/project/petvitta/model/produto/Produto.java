@@ -106,7 +106,7 @@ public class Produto {
     private Fornecedor fornecedor;
 
     public String getCategoria() {
-        if (this instanceof Racao) { /* Verifica se o objeto pertence a tal classe */
+        if (this instanceof Racao) {
             return "Ração";
         }
 

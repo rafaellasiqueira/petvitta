@@ -2,7 +2,7 @@ package com.project.petvitta.service.chat;
 
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
-import com.project.petvitta.dto.HistoricoCompraDTO;
+import com.project.petvitta.dto.chat.HistoricoCompraDTO;
 import com.project.petvitta.model.chat.Mensagem;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -56,7 +56,6 @@ public class GeminiService {
 
             historicoConversa += "\n";
         }
-
 
         String prompt = """
         Você é a assistente virtual da PetVitta Club, loja virtual de produtos para cães e gatos.
@@ -128,12 +127,6 @@ public class GeminiService {
         
         10. Histórico da conversa
         """ + historicoConversa;
-
-        System.out.println("\n========== PROMPT ENVIADO AO GEMINI ==========\n");
-
-        System.out.println(prompt);
-
-        System.out.println("\n========== FIM DO PROMPT ==========\n");
 
         GenerateContentResponse resposta =
                 client.models.generateContent(

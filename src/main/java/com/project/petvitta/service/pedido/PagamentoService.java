@@ -1,7 +1,7 @@
 package com.project.petvitta.service.pedido;
 
-import com.project.petvitta.dto.CartaoPagamentoDTO;
-import com.project.petvitta.dto.FinalizarCompraDTO;
+import com.project.petvitta.dto.cliente.CartaoPagamentoDTO;
+import com.project.petvitta.dto.cliente.FinalizarCompraDTO;
 import com.project.petvitta.model.cliente.Cartao;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.pedido.CartaoCompra;

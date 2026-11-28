@@ -1,6 +1,6 @@
 package com.project.petvitta.controller;
 
-import com.project.petvitta.dto.RetornoEstoqueDTO;
+import com.project.petvitta.dto.troca.RetornoEstoqueDTO;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.cliente.Cupom;
 import com.project.petvitta.model.pedido.Pedido;
@@ -10,7 +10,6 @@ import com.project.petvitta.service.*;
 import com.project.petvitta.service.cliente.ClienteService;
 import com.project.petvitta.service.pedido.PedidoService;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -198,8 +197,7 @@ public class AdminController {
             @RequestParam(required = false) Boolean status,
             Model model
     ) {
-        model.addAttribute("paginaAtual",
-                "clientes");
+        model.addAttribute("paginaAtual", "clientes");
 
         model.addAttribute("clientes",
                 clienteService.filtrarClientes(

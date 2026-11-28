@@ -1,6 +1,6 @@
 package com.project.petvitta.service.cliente;
 
-import com.project.petvitta.dto.CartaoDTO;
+import com.project.petvitta.dto.cliente.CartaoDTO;
 import com.project.petvitta.model.cliente.Cartao;
 import com.project.petvitta.model.cliente.Cliente;
 import com.project.petvitta.model.dominio.BandeiraCartao;

@@ -1,7 +1,6 @@
 function configurarCartao(cartao) {
     const numero = cartao.querySelector('.numero-cartao');
     const nome = cartao.querySelector('.nome-cartao');
-    const bandeira = cartao.querySelector('.bandeira-cartao');
     const cvv = cartao.querySelector('.cvv-cartao');
 
     const erroNumero = cartao.querySelector('.erroNumeroCartao');
