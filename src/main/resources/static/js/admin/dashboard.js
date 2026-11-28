@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-
     // Grafico
     const canvas = document.getElementById('graficoVendas');
 
@@ -98,4 +97,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     criarGrafico();
+
+    // Baixar CSV
+    document.getElementById('btnExportar').addEventListener('click', function() {
+
+        let csv = 'Mês;Petisco;Ração;Suplemento\n';
+
+        grafico.data.labels.forEach((mes, i) => {
+
+            csv += mes.join('/') + ';';
+
+            grafico.data.datasets.forEach(dataset => {
+
+                csv += dataset.data[i] + ';';
+
+            });
+
+            csv = csv.slice(0, -1) + '\n';
+
+        });
+
+        const link = document.createElement('a');
+
+        link.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+        link.download = 'vendas.csv';
+        link.click();
+
+    });
 });
