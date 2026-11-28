@@ -395,6 +395,7 @@ public class RecomendacaoService {
         return resultado;
     }
 
+
     private boolean correspondeCategoria(
             Produto produto,
             String categoria,
@@ -409,7 +410,7 @@ public class RecomendacaoService {
             }
         }
 
-        // Se o cliente não informou o tipo, aceita todos os tipos
+        // Se não informou o tipo, aceita todos
         if (tipo == null || tipo.isBlank()) {
             return true;
         }
@@ -438,9 +439,72 @@ public class RecomendacaoService {
             }
         }
 
-        return tipoProduto != null &&
-                normalizar(tipoProduto).equals(normalizar(tipo));
+        if (tipoProduto == null) {
+            return false;
+        }
+
+        String tipoInformado = normalizar(tipo);
+        String tipoCadastrado = normalizar(tipoProduto);
+
+
+        // Ajusta os nomes simplificados
+        if (produto instanceof Petisco) {
+
+            if (tipoInformado.equals("natural")) {
+                tipoInformado = "petisco natural";
+
+            } else if (tipoInformado.equals("cremoso")) {
+                tipoInformado = "petisco cremoso";
+
+            } else if (tipoInformado.equals("bifinho")) {
+                tipoInformado = "bifinhos";
+
+            } else if (tipoInformado.equals("biscoito")
+                    || tipoInformado.equals("snack")
+                    || tipoInformado.equals("biscoitos")
+                    || tipoInformado.equals("snacks")) {
+                tipoInformado = "biscoitos e snacks";
+
+            } else if (tipoInformado.equals("molho")) {
+                tipoInformado = "molhos";
+
+            } else if (tipoInformado.equals("osso")) {
+                tipoInformado = "ossos";
+            }
+
+        } else if (produto instanceof Racao) {
+
+            if (tipoInformado.equals("secas")) {
+                tipoInformado = "seca";
+
+            } else if (tipoInformado.equals("umidas")) {
+                tipoInformado = "umida";
+
+            } else if (tipoInformado.equals("medicamentosa")) {
+                tipoInformado = "medicamentosa";
+            }
+
+        } else if (produto instanceof Suplemento) {
+
+            if (tipoInformado.equals("comprimido")) {
+                tipoInformado = "comprimidos";
+
+            } else if (tipoInformado.equals("tablete mastigavel")
+                    || tipoInformado.equals("tabletes mastigavel")) {
+                tipoInformado = "tabletes mastigaveis";
+
+            } else if (tipoInformado.equals("liquidos")) {
+                tipoInformado = "liquido";
+
+            } else if (tipoInformado.equals("capsula")) {
+                tipoInformado = "capsulas";
+            }
+        }
+
+
+        return tipoCadastrado.equals(tipoInformado);
     }
+
 
 
     private boolean compativel(Produto p, String especie, String porte, String faixa, String gluten) {
