@@ -23,7 +23,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -56,7 +56,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('111.00');
+            .type('107.00');
         cy.wait(1000);
 
         cy.get('#btnFinalizarCompra')
@@ -85,7 +85,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -93,7 +93,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(1)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -125,7 +125,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('213.91');
+            .type('197.01');
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
@@ -163,7 +163,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('213.89');
+            .type('10.01');
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
@@ -176,7 +176,7 @@ describe('Validar Pagamento', () => {
             .first()
             .find('.campo-valor-cartao input')
             .clear()
-            .type('10.01');
+            .type('196.99');
         cy.wait(1500);
 
         cy.get('#btnFinalizarCompra')
@@ -205,17 +205,15 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
-        cy.wait(500);
-
         cy.get('.produto')
             .eq(1)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
-        cy.wait(2000);
+        cy.wait(20);
 
         validarToast('Produto adicionado ao carrinho com sucesso!');
 
@@ -236,7 +234,7 @@ describe('Validar Pagamento', () => {
         cy.wait(1000);
 
         cy.get('.checkbox-cupom')
-            .eq(0)
+            .eq(1)
             .check();
 
         cy.wait(2000);
@@ -257,7 +255,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('01.90');
+            .type('07.00');
         cy.wait(1000);
 
         cy.get('#btnFinalizarCompra')
@@ -286,17 +284,9 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
-
-        cy.wait(500);
-
-        cy.get('.produto')
-            .eq(1)
-            .find('.btn-adicionar')
-            .click();
-        cy.wait(2000);
 
         validarToast('Produto adicionado ao carrinho com sucesso!');
 
@@ -317,11 +307,11 @@ describe('Validar Pagamento', () => {
         cy.wait(1000);
 
         cy.get('.checkbox-cupom')
-            .eq(0)
+            .eq(1)
             .check();
 
         cy.get('.checkbox-cupom')
-            .eq(1)
+            .eq(2)
             .check();
 
         cy.wait(2000);
@@ -357,7 +347,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -391,7 +381,7 @@ describe('Validar Pagamento', () => {
             .eq(1)
             .find('.campo-valor-cartao input')
             .clear()
-            .type('111.00');
+            .type('107.00');
 
         cy.wait(1000);
 
@@ -425,7 +415,7 @@ describe('Validar Pagamento', () => {
             const dados = new URLSearchParams(req.body);
 
             dados.delete('cuponsIds');
-            dados.append('cuponsIds', '1');
+            dados.append('cuponsIds', '8');
 
             req.body = dados.toString();
 
@@ -435,7 +425,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
 
         cy.wait(500);
@@ -459,7 +449,7 @@ describe('Validar Pagamento', () => {
 
         cy.wait(500);
 
-        cy.get('.checkbox-cupom').eq(0).check();
+        cy.get('.checkbox-cupom').eq(1).check();
 
         cy.get('#btnFecharModalCupom').click();
         cy.wait(500);
@@ -503,7 +493,7 @@ describe('Validar Pagamento', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
 
         cy.wait(500);
@@ -524,7 +514,7 @@ describe('Validar Pagamento', () => {
         cy.get('#btnVerCupons').click();
         cy.wait(500);
 
-        cy.get('.checkbox-cupom').eq(0).check();
+        cy.get('.checkbox-cupom').eq(1).check();
 
         cy.get('#btnFecharModalCupom').click();
         cy.wait(500);

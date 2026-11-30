@@ -28,14 +28,14 @@ describe('Alteração de dados cadastrais do cliente', () => {
     }
 
     it('RF0022 - Deve alterar os dados cadastrais do cliente', () => {
-        cy.get('[name="nome"]')
+        cy.get('#formDadosPessoais [name="nome"]')
             .clear()
-            .type('Bruno Henrique Lima de Oliveira');
+            .type('Ana Beatriz Souza');
         cy.wait(1000);
 
         cy.get('[name="telefone"]')
             .clear()
-            .type('11987654321');
+            .type('11988881001');
         cy.wait(1000);
 
         cy.get('[name="genero"]')
@@ -52,7 +52,7 @@ describe('Alteração de dados cadastrais do cliente', () => {
     });
 
     it('RN0026 - Não deve permitir enviar com campos vazios', () => {
-        cy.get('[name="nome"]')
+        cy.get('#formDadosPessoais [name="nome"]')
             .clear();
 
         cy.get('[name="telefone"]')

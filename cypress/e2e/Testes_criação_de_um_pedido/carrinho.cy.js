@@ -1,8 +1,9 @@
 describe('Carrinho de compras', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
+*/
 
     function validarToast(mensagem) {
         cy.get('#toast', { timeout: 6000 })
@@ -63,19 +64,16 @@ describe('Carrinho de compras', () => {
         validarToast('Quantidade maior que o estoque disponível.');
     });
 
+
+
     it('RF0031 - Deve permitir adicionar mais um produto ao carrinho', () => {
         cy.viewport(1280, 720);
         cy.visit('/cliente/produtos');
 
-        cy.wait(2000);
-
         cy.get('.produto')
-            .eq(8)
-            .find('.btn-adicionar')
+            .eq(2)
+            .find('.btn-adicionar-carrinho')
             .click();
-        cy.wait(20);
-
-        cy.wait(2000);
 
         validarToast('Produto adicionado ao carrinho com sucesso!');
     });

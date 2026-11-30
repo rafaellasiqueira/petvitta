@@ -718,7 +718,208 @@
         </div>
     </form>
 </div>
+<!-- Modal alterar endereço -->
+<div th:fragment="modal-alterar-endereco"
+     id="modalAlterarEndereco"
+     class="modal">
 
+    <div class="modalConteudo">
+
+        <!-- Cabeçalho -->
+        <div class="modalCabecalho">
+            <h2>Endereços</h2>
+
+            <button type="button"
+                    class="btn-fechar"
+                    id="btnFecharModalAlterarEndereco">
+                &times;
+            </button>
+        </div>
+
+        <!-- Corpo -->
+        <div class="modal-body">
+
+            <form id="formSelecionarEndereco"
+                  th:action="@{/cliente/finalizar-compra/endereco}"
+                  method="post">
+
+                <input th:each="itemId : ${itensSelecionados}"
+                       type="hidden"
+                       name="itensSelecionados"
+                       th:value="${itemId}">
+            </form>
+
+            <!-- Endereço temporário -->
+            <div th:each="enderecoCompra : ${enderecosTemporarios}"
+                 th:if="${enderecoCompra.tipoEndereco.descricao == 'Entrega' or enderecoCompra.tipoEndereco.descricao == 'Cobrança e Entrega'}">
+                <label class="modalEndereco">
+
+                    <input type="radio"
+                           name="enderecoSelecionado"
+                           th:value="|temporario-${enderecoCompra.id}|"
+                           form="formSelecionarEndereco">
+
+                    <div class="radio-custom"></div>
+
+                    <div class="dados-endereco">
+                        <h3 th:text="${enderecoCompra.nomeIdentificacao}"></h3>
+
+                        <span class="tipo-residencia" th:text="${enderecoCompra.tipoResidencia.descricao}"></span>
+
+                        <div class="linha-endereco">
+                            <span class="logradouro"
+                                  th:text="${enderecoCompra.logradouro}">
+                            </span>
+
+                            <span>,</span>
+
+                            <span class="numero"
+                                  th:text="${enderecoCompra.numero}">
+                            </span>
+
+                            <span>-</span>
+
+                            <span class="bairro"
+                                  th:text="${enderecoCompra.bairro}">
+                            </span>
+
+                            <span>,</span>
+
+                            <span class="cidade"
+                                  th:text="${enderecoCompra.cidade}">
+                            </span>
+
+                            <span>-</span>
+
+                            <span class="estado"
+                                  th:text="${enderecoCompra.estado.nome}">
+                            </span>
+                        </div>
+
+                        <span class="cep"
+                              th:text="${enderecoCompra.cep}">
+                        </span>
+                    </div>
+
+                    <form th:action="@{/cliente/excluir-endereco-temporario}"
+                          method="post">
+
+                        <div th:each="itemId : ${itensSelecionados}">
+                            <input type="hidden" name="itensSelecionados" th:value="${itemId}">
+                        </div>
+
+                        <input type="hidden"
+                               name="enderecoTemporarioId"
+                               th:value="${enderecoCompra.id}">
+
+                        <button class="excluir-endereco"
+                                type="submit">
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+                    </form>
+                </label>
+            </div>
+
+            <!-- Endereços salvos -->
+            <div th:each="endereco, posicao : ${cliente.enderecos}"
+                 th:if="${endereco.tipoEndereco.descricao == 'Entrega' or endereco.tipoEndereco.descricao == 'Cobrança e Entrega'}">
+
+                <label class="modalEndereco">
+
+                    <input type="radio"
+                           name="enderecoSelecionado"
+                           th:value="|salvo-${endereco.id}|"
+                           form="formSelecionarEndereco">
+
+                    <div class="radio-custom"></div>
+
+                    <div class="dados-endereco">
+
+                        <h3 th:text="${endereco.nomeIdentificacao}"></h3>
+
+                        <span class="tipo-residencia"
+                              th:text="${endereco.tipoResidencia.descricao}">
+                        </span>
+
+                        <div class="linha-endereco">
+
+                            <span class="logradouro"
+                                  th:text="${endereco.logradouro}">
+                            </span>
+
+                            <span>,</span>
+
+                            <span class="numero"
+                                  th:text="${endereco.numero}">
+                            </span>
+
+                            <span>-</span>
+
+                            <span class="bairro"
+                                  th:text="${endereco.bairro}">
+                            </span>
+
+                            <span>,</span>
+
+                            <span class="cidade"
+                                  th:text="${endereco.cidade}">
+                            </span>
+
+                            <span>-</span>
+
+                            <span class="estado"
+                                  th:text="${endereco.estado.nome}">
+                            </span>
+
+                        </div>
+
+                        <span class="cep"
+                              th:text="${endereco.cep}">
+                        </span>
+
+                    </div>
+
+                    <button type="button"
+                            class="editar-endereco"
+                            th:data-id="${endereco.id}"
+                            th:data-nome="${endereco.nomeIdentificacao}"
+                            th:data-tipo-endereco="${endereco.tipoEndereco.id}"
+                            th:data-tipo-residencia="${endereco.tipoResidencia.id}"
+                            th:data-tipo-logradouro="${endereco.tipoLogradouro.id}"
+                            th:data-cep="${endereco.cep}"
+                            th:data-logradouro="${endereco.logradouro}"
+                            th:data-bairro="${endereco.bairro}"
+                            th:data-numero="${endereco.numero}"
+                            th:data-estado="${endereco.estado.id}"
+                            th:data-cidade="${endereco.cidade}"
+                            th:data-pais="${endereco.pais}"
+                            th:data-observacoes="${endereco.observacoes}">
+
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                </label>
+            </div>
+
+            <!-- Botões -->
+            <div class="modalBotoes">
+
+                <button type="button"
+                        class="btn-adicionar-endereco"
+                        id="btnAdicionarEndereco">
+                    Adicionar endereço
+                </button>
+
+                <button type="submit"
+                        class="btn-confirmar"
+                        id="btnConfirmarEndereco"
+                        form="formSelecionarEndereco">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Modal confirmar exclusão -->
 <div th:fragment="modal-confirmar-exclusao" id="modalConfirmarExclusao" class="modal">
     <div class="modalConteudo">

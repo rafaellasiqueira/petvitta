@@ -165,15 +165,24 @@ checkboxTodos.addEventListener('change', function () {
 });
 
 // Toast
+let tempoToast;
+
 function mostrarToast(mensagem) {
     const toast = document.getElementById('toastAtencao');
+
+    if (!toast) {
+        return;
+    }
+
     const mensagemToast = toast.querySelector('p');
+
+    clearTimeout(tempoToast);
 
     mensagemToast.textContent = mensagem;
 
     toast.classList.add('ativo');
 
-    setTimeout(() => {
+    tempoToast = setTimeout(() => {
         toast.classList.remove('ativo');
     }, 6000);
 }

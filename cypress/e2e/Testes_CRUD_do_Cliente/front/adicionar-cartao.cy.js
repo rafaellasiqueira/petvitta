@@ -7,6 +7,7 @@ describe('Adicionar cartão', () => {
     beforeEach(() => {
         cy.visit('/cliente/perfil');
         cy.viewport(1280, 720);
+        cy.wait(2000);
     });
 
     function preencherCartaoValido() {
@@ -17,7 +18,7 @@ describe('Adicionar cartão', () => {
 
         cy.get('#modalCadastrarCartao [name="nomeImpresso"]')
             .clear()
-            .type('BRUNO HENRIQUE LIMA');
+            .type('ANA BEATRIZ SOUSA');
         cy.wait(1000);
 
         cy.get('#modalCadastrarCartao [name="bandeira"]')

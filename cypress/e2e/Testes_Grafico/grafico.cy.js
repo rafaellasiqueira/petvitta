@@ -210,9 +210,9 @@ describe('Gráfico', () => {
         cy.wait(2000);
 
         cy.get('#email')
-            .type('anaBeatriz@gmail.com');
+            .type('ana.souza01@email.com');
         cy.get('#senha')
-            .type('@AnaBeatriz123');
+            .type('PetVitta@123');
 
         cy.wait(2000);
 

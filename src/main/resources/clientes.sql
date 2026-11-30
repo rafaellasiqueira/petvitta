@@ -5,7 +5,7 @@
 -- Ana Beatriz Souza
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100001', 'Ana Beatriz Souza', '52998224725', '11988881001', '2002-03-15',
+SELECT '100001', 'Ana Beatriz Souza', '529.982.247-25', '(11) 98888-1001', '2002-03-15',
        'ana.souza01@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -17,7 +17,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100001');
 -- Bruna Henrique Lima
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100002', 'Bruna Henrique Lima', '31204817936', '11977771002', '1999-07-22',
+SELECT '100002', 'Bruna Henrique Lima', '312.048.179-36', '(11) 97777-1002', '1999-07-22',
        'bruna.lima02@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -29,7 +29,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100002');
 -- Ana Beatriz Souza
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100003', 'Ana Beatriz Souza', '63686824426', '11966661003', '2001-11-08',
+SELECT '100003', 'Ana Beatriz Souza', '636.868.244-26', '(11) 96666-1003', '2001-11-08',
        'ana.souza03@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -41,7 +41,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100003');
 -- Diego Ferreira Santos
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100004', 'Diego Ferreira Santos', '20955432111', '11955551004', '1998-01-30',
+SELECT '100004', 'Diego Ferreira Santos', '209.554.321-11', '(11) 95555-1004', '1998-01-30',
        'diego.santos04@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -53,7 +53,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100004');
 -- Carla Mendes Oliveira
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100005', 'Carla Mendes Oliveira', '71991066880', '11944441005', '2003-05-17',
+SELECT '100005', 'Carla Mendes Oliveira', '719.910.668-80', '(11) 94444-1005', '2003-05-17',
        'carla.oliveira05@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -65,7 +65,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100005');
 -- Bruno Henrique Lima
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100006', 'Bruno Henrique Lima', '73540669400', '11933331006', '2000-09-12',
+SELECT '100006', 'Bruno Henrique Lima', '735.406.694-00', '(11) 93333-1006', '2000-09-12',
        'bruno.lima06@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -77,7 +77,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100006');
 -- Gabriela Nunes Rocha
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100007', 'Gabriela Nunes Rocha', '70196010730', '11922221007', '2002-12-03',
+SELECT '100007', 'Gabriela Nunes Rocha', '701.960.107-30', '(11) 92222-1007', '2002-12-03',
        'gabriela.rocha07@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -89,7 +89,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100007');
 -- Ana Beatriz Souza
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100008', 'Ana Beatriz Souza', '79871240872', '11911111008', '1997-06-25',
+SELECT '100008', 'Ana Beatriz Souza', '798.712.408-72', '(11) 91111-1008', '1997-06-25',
        'ana.souza08@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -101,7 +101,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100008');
 -- Carla Mendes Oliveira
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100009', 'Carla Mendes Oliveira', '48245975796', '11900001009', '2004-02-19',
+SELECT '100009', 'Carla Mendes Oliveira', '482.459.757-96', '(11) 90000-1009', '2004-02-19',
        'carla.oliveira09@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,
@@ -113,7 +113,7 @@ AND NOT EXISTS (SELECT 1 FROM cliente WHERE codigo = '100009');
 -- João Pedro Martins
 INSERT INTO cliente
 (codigo, nome, cpf, telefone, data_nascimento, email, senha, ativo, ranking, tipo_telefone_id, genero_id)
-SELECT '100010', 'João Pedro Martins', '62891920279', '11988881010', '1996-10-11',
+SELECT '100010', 'João Pedro Martins', '628.919.202-79', '(11) 98888-1010', '1996-10-11',
        'joao.martins10@email.com',
        '$2y$10$vNKdQ9ZquwrObb0nzGk4K.Pv0UDdZp6sQz4Zxp7HYDyrL0l..XJ.2',
        TRUE, 0,

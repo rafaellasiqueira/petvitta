@@ -74,7 +74,7 @@ describe('Fluxo de trocas', () => {
             .select(1);
 
         cy.get('.modal.active .justificativa-troca')
-            .type('Recebi o produto "Ração Premium Cães Adultos Frango" em vez do produto "Ração Bionatural Prime para Cães Adultos Raças Médias e Grandes".');
+            .type('Recebi o produto "Ração Premium Cães Adultos Frango" em vez do produto "Ração Premier Nutrição Clínica Hipoalergênico Cães Frango e Mandioca".');
 
         cy.wait(3000);
 
@@ -112,7 +112,7 @@ describe('Fluxo de trocas', () => {
             .select(1);
 
         cy.get('.modal.active .justificativa-troca')
-            .type('Recebi o produto "Ração Premium Cães Adultos Frango" em vez do produto "Ração Bionatural Prime para Cães Adultos Raças Médias e Grandes".');
+            .type('Recebi o produto "Ração Premium Cães Adultos Frango" em vez do produto "Ração Premier Nutrição Clínica Hipoalergênico Cães Frango e Mandioca".');
 
         cy.wait(3000);
 
@@ -271,7 +271,7 @@ describe('Fluxo de trocas', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -296,7 +296,7 @@ describe('Fluxo de trocas', () => {
         cy.wait(1000);
 
         cy.get('.checkbox-cupom')
-            .eq(2)
+            .eq(6)
             .check();
 
         cy.wait(2000);

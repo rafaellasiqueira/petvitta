@@ -18,7 +18,7 @@ describe('Inativação de cliente', () => {
 
     it('RF0023 - Deve permitir inativar um cliente ativo', () => {
         cy.get('table tbody tr')
-            .eq(5)
+            .eq(0)
             .find('.btn-inativar')
             .click();
 

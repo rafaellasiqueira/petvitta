@@ -785,13 +785,7 @@ public class ClienteController {
     }
 
     @GetMapping("/cliente/inativo")
-    public String inativo(
-            Model model,
-            HttpSession session) {
-
-        if (!verificarClienteAtivo(session)) {
-            return "redirect:/cliente/inativo";
-        }
+    public String inativo(Model model, HttpSession session) {
 
         String perfil = (String) session.getAttribute("perfil");
 
@@ -803,10 +797,7 @@ public class ClienteController {
 
         Cliente cliente = clienteService.buscarPorId(clienteId);
 
-        model.addAttribute(
-                "cliente",
-                cliente
-        );
+        model.addAttribute("cliente", cliente);
 
         return "cliente/inativo";
     }

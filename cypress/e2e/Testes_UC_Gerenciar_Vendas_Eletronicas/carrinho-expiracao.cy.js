@@ -20,7 +20,7 @@ describe('Expiração e aviso do carrinho', () => {
 
         cy.get('.produto')
             .eq(0)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 
@@ -28,7 +28,7 @@ describe('Expiração e aviso do carrinho', () => {
 
         cy.get('.produto')
             .eq(1)
-            .find('.btn-adicionar')
+            .find('.btn-adicionar-carrinho')
             .click();
         cy.wait(20);
 

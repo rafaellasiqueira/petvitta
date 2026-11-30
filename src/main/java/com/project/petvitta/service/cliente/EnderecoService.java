@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class EnderecoService {
@@ -328,7 +329,7 @@ public class EnderecoService {
                     " -> " + dto.getPais() + "; ";
         }
 
-        if (!endereco.getObservacoes().equals(dto.getObservacoes())) {
+        if (!Objects.equals(endereco.getObservacoes(), dto.getObservacoes())) {
             alteracoes += "Observações: " + endereco.getObservacoes() +
                     " -> " + dto.getObservacoes() + "; ";
         }
