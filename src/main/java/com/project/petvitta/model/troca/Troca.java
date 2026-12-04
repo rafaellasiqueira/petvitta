@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "Troca")
+@Table(name = "troca")
 @Getter
 @Setter
 public class Troca {

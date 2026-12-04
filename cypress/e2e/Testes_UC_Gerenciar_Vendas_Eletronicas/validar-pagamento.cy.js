@@ -1,9 +1,9 @@
 describe('Validar Pagamento', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     function validarToast(mensagem) {
         cy.get('#toast', {timeout: 6000})
             .should('be.visible')
@@ -16,20 +16,6 @@ describe('Validar Pagamento', () => {
         cy.visit('/admin/estoque');
 
         cy.wait(3000);
-
-        cy.visit('/cliente/produtos');
-
-        cy.wait(1000);
-
-        cy.get('.produto')
-            .eq(0)
-            .find('.btn-adicionar-carrinho')
-            .click();
-        cy.wait(20);
-
-        cy.wait(500);
-
-        validarToast('Produto adicionado ao carrinho com sucesso!');
 
         cy.visit('/cliente/carrinho');
 
@@ -56,7 +42,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('107.00');
+            .type('113.00');
         cy.wait(1000);
 
         cy.get('#btnFinalizarCompra')
@@ -125,17 +111,17 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('197.01');
+            .type('203.01');
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
-            .first()
+            .eq(1)
             .find('.checkbox-cartao')
             .check();
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
-            .first()
+            .eq(1)
             .find('.campo-valor-cartao input')
             .clear()
             .type('9.99');
@@ -167,16 +153,16 @@ describe('Validar Pagamento', () => {
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
-            .first()
+            .eq(1)
             .find('.checkbox-cartao')
             .check();
         cy.wait(1000);
 
         cy.get('#outrosCartoes .cartao-item')
-            .first()
+            .eq(1)
             .find('.campo-valor-cartao input')
             .clear()
-            .type('196.99');
+            .type('202.99');
         cy.wait(1500);
 
         cy.get('#btnFinalizarCompra')
@@ -255,7 +241,7 @@ describe('Validar Pagamento', () => {
             .closest('.cartao-item')
             .find('.campo-valor-cartao input')
             .clear()
-            .type('07.00');
+            .type('03.00');
         cy.wait(1000);
 
         cy.get('#btnFinalizarCompra')
@@ -371,17 +357,17 @@ describe('Validar Pagamento', () => {
             .check();
 
         cy.get('#outrosCartoes .cartao-item')
-            .eq(1)
+            .eq(0)
             .find('.checkbox-cartao')
             .check();
 
         cy.wait(500);
 
         cy.get('#outrosCartoes .cartao-item')
-            .eq(1)
+            .eq(0)
             .find('.campo-valor-cartao input')
             .clear()
-            .type('107.00');
+            .type('113.00');
 
         cy.wait(1000);
 

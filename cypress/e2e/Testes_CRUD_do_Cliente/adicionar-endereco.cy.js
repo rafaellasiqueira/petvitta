@@ -1,9 +1,9 @@
 describe('Adicionar endereço do cliente', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     beforeEach(() => {
         cy.visit('/cliente/perfil');
         cy.viewport(1280, 720);
@@ -35,7 +35,7 @@ describe('Adicionar endereço do cliente', () => {
 
         cy.get('#modalAdicionarEditarEndereco [name="cep"]')
             .clear()
-            .type('08710-000');
+            .type('74003-010');
         cy.wait(500);
 
         cy.get('#modalAdicionarEditarEndereco [name="numero"]')
@@ -63,7 +63,7 @@ describe('Adicionar endereço do cliente', () => {
     it('RN0023/RF0026 - Deve adicionar endereço com todos os dados válidos', () => {
         abrirAdicaoEndereco();
         preencherEnderecoValido();
-        cy.wait(7000);
+        cy.wait(2000);
         enviarFormulario();
         validarToast('Endereço adicionado com sucesso!');
     });

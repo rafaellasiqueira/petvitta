@@ -5,7 +5,7 @@ INSERT IGNORE INTO cupom (codigo, valor, validade, ativo, tipo_cupom_id)
 VALUES ('PET120', 120.00, '2026-12-31 18:20:20', TRUE, 1);
 
 INSERT IGNORE INTO cupom (codigo, valor, validade, ativo, tipo_cupom_id)
-VALUES ('TROC197', 197.01, '2026-12-31 18:20:20', TRUE, 2);
+VALUES ('TROC203', 203.01, '2026-12-31 18:20:20', TRUE, 2);
 
 INSERT IGNORE INTO cupom (codigo, valor, validade, ativo, tipo_cupom_id)
 VALUES ('PET200', 200.00, '2026-12-31 18:20:20', TRUE, 1);

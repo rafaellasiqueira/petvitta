@@ -1,9 +1,9 @@
 describe('Inativação de cliente', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     beforeEach(() => {
         cy.visit('/admin/clientes');
         cy.viewport(1280, 720);
@@ -41,7 +41,7 @@ describe('Inativação de cliente', () => {
 
     it('CT02 - Deve permitir ativar um cliente inativo', () => {
         cy.get('table tbody tr')
-            .eq(5)
+            .eq(0)
             .find('.btn-ativar')
             .click();
 

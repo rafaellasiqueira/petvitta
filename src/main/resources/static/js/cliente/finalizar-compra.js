@@ -1,6 +1,16 @@
 // Funções de cálculo
 function pegarValor(texto) {
-    return parseFloat(texto.replace('R$', '').replace(/\./g, '').replace(',', '.').trim()) || 0;
+    return parseFloat(
+        texto.replace('R$', '')
+            .replace(/\./g, '')
+            .replace(',', '.')
+            .trim()
+    ) || 0;
+}
+
+// Converter valores digitados pelo usuário
+function converterValor(texto) {
+    return texto.replace(',', '.');
 }
 
 function calcularFrete(quantidadeItens, siglaEstado) {
@@ -248,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
         campo.value = '0';
 
         campo.addEventListener('blur', function () {
-            const valor = parseFloat(this.value) || 0;
+            const valor = parseFloat(converterValor(this.value)) || 0;
             const total = pegarValor(document.getElementById('total').textContent);
             const desconto = pegarValor(document.getElementById('desconto').textContent.replace('-', ''));
             let minimo = 10;
@@ -302,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         campoTemporario.addEventListener('blur', function () {
 
-            const valor = parseFloat(this.value) || 0;
+            const valor = parseFloat(converterValor(this.value)) || 0;
 
             const total = pegarValor(document.getElementById('total').textContent);
 
@@ -339,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const campo = item.querySelector('.input-valor input');
 
             if (checkbox && checkbox.checked && campo) {
-                valorCartoes += parseFloat(campo.value) || 0;
+                valorCartoes += parseFloat(converterValor(campo.value)) || 0;
 
                 const indice = cartoesSelecionados++;
 
@@ -352,7 +362,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const inputValor = document.createElement('input');
                 inputValor.type = 'hidden';
                 inputValor.name = 'cartoes[' + indice + '].valor';
-                inputValor.value = campo.value;
+                inputValor.value = converterValor(campo.value);
                 inputValor.classList.add('input-cartao-dinamico');
 
                 formFinalizarCompra.appendChild(inputId);
@@ -367,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const idTemporario = item.querySelector('[name="cartaoTemporarioId"]');
 
             if (checkbox && checkbox.checked && campo && idTemporario) {
-                valorCartoes += parseFloat(campo.value) || 0;
+                valorCartoes += parseFloat(converterValor(campo.value)) || 0;
 
                 const indice = cartoesSelecionados++;
 
@@ -380,7 +390,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const inputValor = document.createElement('input');
                 inputValor.type = 'hidden';
                 inputValor.name = 'cartoes[' + indice + '].valor';
-                inputValor.value = campo.value;
+                inputValor.value = converterValor(campo.value);
                 inputValor.classList.add('input-cartao-dinamico');
 
                 formFinalizarCompra.appendChild(inputId);

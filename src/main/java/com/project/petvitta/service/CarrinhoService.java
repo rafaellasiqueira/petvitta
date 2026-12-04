@@ -26,12 +26,15 @@ public class CarrinhoService {
     private final ClienteService clienteService;
     private final AuditoriaService auditoriaService;
     private final NotificacaoRepository notificacaoRepository;
+    private final EstoqueService estoqueService;
 
     public CarrinhoService(
             VariacaoProdutoRepository variacaoProdutoRepository,
             CarrinhoRepository carrinhoRepository,
             ItemCarrinhoRepository itemCarrinhoRepository,
-            ClienteService clienteService, AuditoriaService auditoriaService, NotificacaoRepository notificacaoRepository
+            ClienteService clienteService, AuditoriaService auditoriaService,
+            NotificacaoRepository notificacaoRepository,
+            EstoqueService estoqueService
     ) {
         this.variacaoProdutoRepository = variacaoProdutoRepository;
         this.carrinhoRepository = carrinhoRepository;
@@ -39,6 +42,7 @@ public class CarrinhoService {
         this.clienteService = clienteService;
         this.auditoriaService = auditoriaService;
         this.notificacaoRepository = notificacaoRepository;
+        this.estoqueService = estoqueService;
     }
 
     @Transactional
@@ -106,9 +110,8 @@ public class CarrinhoService {
 
         carrinho.setDataExpiracao(LocalDateTime.now().plusMinutes(20));
 
-        variacao.setEstoqueAtual(variacao.getEstoqueAtual() - quantidade);
+        estoqueService.alterar(variacao, -quantidade);
 
-        variacaoProdutoRepository.save(variacao);
         carrinhoRepository.save(carrinho);
     }
 
@@ -135,9 +138,7 @@ public class CarrinhoService {
 
             VariacaoProduto variacao = item.getVariacao();
 
-            variacao.setEstoqueAtual(variacao.getEstoqueAtual() + item.getQuantidade());
-
-            variacaoProdutoRepository.save(variacao);
+            estoqueService.alterar(item.getVariacao(), item.getQuantidade());
         }
 
         carrinho.getItens().clear();
@@ -167,9 +168,7 @@ public class CarrinhoService {
 
         VariacaoProduto variacao = item.getVariacao();
 
-        variacao.setEstoqueAtual(variacao.getEstoqueAtual() + item.getQuantidade());
-
-        variacaoProdutoRepository.save(variacao);
+        estoqueService.alterar(item.getVariacao(), item.getQuantidade());
 
         carrinho.getItens().remove(item);
 
@@ -195,9 +194,7 @@ public class CarrinhoService {
                 ItemCarrinho item = carrinho.getItens().get(i);
                 VariacaoProduto variacao = item.getVariacao();
 
-                variacao.setEstoqueAtual(variacao.getEstoqueAtual() + item.getQuantidade());
-
-                variacaoProdutoRepository.save(variacao);
+                estoqueService.alterar(item.getVariacao(), item.getQuantidade());
             }
 
             carrinho.getItens().clear();
@@ -272,12 +269,11 @@ public class CarrinhoService {
 
         int quantidadeAnterior = item.getQuantidade();
 
-        variacao.setEstoqueAtual(variacao.getEstoqueAtual() - (quantidade - item.getQuantidade()));
+        estoqueService.alterar(variacao, -(quantidade - quantidadeAnterior));
 
         item.setQuantidade(quantidade);
         carrinho.setDataExpiracao(LocalDateTime.now().plusMinutes(20));
 
-        variacaoProdutoRepository.save(variacao);
         itemCarrinhoRepository.save(item);
         carrinhoRepository.save(carrinho);
 

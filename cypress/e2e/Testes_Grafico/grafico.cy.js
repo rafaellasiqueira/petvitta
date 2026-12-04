@@ -1,9 +1,9 @@
 describe('Gráfico', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     it('CT01 – Consulta de uma categoria em período válido, exibindo os totais mensais das vendas entregues.', () => {
         cy.visit('/admin/login');
         cy.viewport(1280, 720);
@@ -140,9 +140,9 @@ describe('Gráfico', () => {
         cy.wait(1000);
 
         cy.get('table tbody tr')
-            .eq(0)
+            .contains('td', 'Aprovada')
+            .closest('tr')
             .find('.dropdown')
-            .wait(1000)
             .select('Em transporte');
 
         cy.wait(2000);
@@ -157,12 +157,12 @@ describe('Gráfico', () => {
         cy.visit('/admin/dashboard');
         cy.wait(3000);
 
-
         cy.visit('/admin/pedidos');
         cy.wait(1000);
 
         cy.get('table tbody tr')
-            .eq(0)
+            .contains('td', 'Em transporte')
+            .closest('tr')
             .find('.dropdown')
             .wait(1000)
             .select('Entregue');

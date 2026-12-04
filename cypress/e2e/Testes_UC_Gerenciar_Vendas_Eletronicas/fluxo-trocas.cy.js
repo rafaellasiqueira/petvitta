@@ -296,7 +296,7 @@ describe('Fluxo de trocas', () => {
         cy.wait(1000);
 
         cy.get('.checkbox-cupom')
-            .eq(6)
+            .eq(5)
             .check();
 
         cy.wait(2000);

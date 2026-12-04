@@ -1,12 +1,13 @@
 describe('Adicionar cartão', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     beforeEach(() => {
         cy.visit('/cliente/perfil');
         cy.viewport(1280, 720);
+        cy.wait(2000);
     });
 
     function preencherCartaoValido() {
@@ -17,7 +18,7 @@ describe('Adicionar cartão', () => {
 
         cy.get('#modalCadastrarCartao [name="nomeImpresso"]')
             .clear()
-            .type('BRUNO HENRIQUE LIMA');
+            .type('ANA BEATRIZ SOUSA');
         cy.wait(1000);
 
         cy.get('#modalCadastrarCartao [name="bandeira"]')
@@ -31,9 +32,8 @@ describe('Adicionar cartão', () => {
     }
 
     function enviarFormulario() {
-        cy.get('#formCartao').then(($form) => {
-            $form[0].submit();
-        });
+        cy.get('#btnSalvarCartao')
+            .click();
     }
 
     function validarToast(mensagem) {
@@ -46,14 +46,24 @@ describe('Adicionar cartão', () => {
         cy.get('#btnAbrirCartao')
             .click();
         preencherCartaoValido();
-        enviarFormulario();
+        enviarFormulario()
         validarToast('Cartão adicionado com sucesso!');
     });
 
     it('RF0027 - Deve permitir adicionar cartão como preferencial', () => {
         cy.get('#btnAbrirCartao')
             .click();
+
         preencherCartaoValido();
+
+        // Altera o nome e o número do cartão
+        cy.get('#modalCadastrarCartao [name="numero"]')
+            .clear()
+            .type('4000000000020000');
+
+        cy.get('#modalCadastrarCartao [name="nomeImpresso"]')
+            .clear()
+            .type('CARTAO INVALIDO');
 
         cy.get('#cartaoPreferencial')
             .check();
@@ -71,7 +81,7 @@ describe('Adicionar cartão', () => {
 
     it('RF0027 - Deve permitir tornar um cartão já cadastrado como preferencial', () => {
         cy.get('.item-cartao')
-            .eq(1)
+            .eq(0)
             .find('.status-cartao')
             .click();
 
@@ -82,51 +92,22 @@ describe('Adicionar cartão', () => {
             .should('exist');
     });
 
-    it('RN0024 - Não deve adicionar cartão sem o número', () => {
+    it('RN0024/RN0025 - Não deve permitir adicionar com dados vazios', () => {
         cy.get('#btnAbrirCartao')
             .click();
-        preencherCartaoValido();
-
-        cy.get('#modalCadastrarCartao [name="numero"]')
-            .clear();
-
         enviarFormulario();
-        validarToast('O número do cartão é obrigatório.');
-    });
 
-    it('RN0024 - Não deve adicionar cartão sem o nome impresso', () => {
-        cy.get('#btnAbrirCartao')
-            .click();
-        preencherCartaoValido();
+        cy.get('#erroNumeroCartao')
+            .should('have.text', 'Preencha o número do cartão.');
 
-        cy.get('#modalCadastrarCartao [name="nomeImpresso"]')
-            .clear();
+        cy.get('#erroNomeCartao')
+            .should('have.text', 'Preencha o nome impresso no cartão.');
 
-        enviarFormulario();
-        validarToast('O nome impresso no cartão deve ter entre 3 e 150 caracteres.');
-    });
+        cy.get('#erroBandeira')
+            .should('have.text', 'Selecione a bandeira do cartão.');
 
-    it('RN0024/RN0025 - Não deve adicionar cartão sem informar a bandeira', () => {
-        cy.get('#btnAbrirCartao')
-            .click();
-        preencherCartaoValido();
-
-        cy.get('#modalCadastrarCartao [name="bandeira"]')
-            .invoke('val', '');
-
-        enviarFormulario();
-        validarToast('A bandeira do cartão é obrigatória.');
-    });
-
-    it('RN0024 - Não deve adicionar cartão sem código de segurança', () => {
-        cy.get('#btnAbrirCartao')
-            .click();
-        preencherCartaoValido();
-
-        cy.get('#modalCadastrarCartao [name="codigoSeguranca"]')
-            .clear();
-
-        enviarFormulario();
-        validarToast('O código de segurança deve ter 3 ou 4 caracteres.');
+        cy.get('#erroCVV')
+            .should('have.text', 'Preencha o código de segurança.');
     });
 });
+

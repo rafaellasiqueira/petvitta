@@ -50,7 +50,7 @@ VALUES (
     'Ração Premier Nutrição Clínica Hipoalergênico Cordeiro e Arroz',
     'Premier',
     'Alimento coadjuvante indicado para cães adultos de pequeno porte com reações adversas aos alimentos e manifestações dermatológicas ou intestinais. Elaborado com ingredientes selecionados e fontes de proteína para auxiliar no manejo nutricional das sensibilidades alimentares.',
-    'https://images.petz.com.br/fotos/10001330000181_1787766959528.jpg',
+    'https://storage.googleapis.com/retailon-publico/hiperzoo/admin/22838.webp',
     'Farinha de carne e ossos de ovino, quirera de arroz, polpa desidratada de beterraba, gordura de frango, óleo refinado de peixe, cloreto de potássio, cloreto de sódio, levedura de cana-de-açúcar, ácido propiônico, bentonita, BHA, BHT, DL-metionina, frutooligossacarídeos, galactooligossacarídeos, hidrolisado de fígado de aves e suíno, L-lisina, L-triptofano, parede celular de levedura, taurina, vitaminas A, B1, B2, B3, B5, B6, B9, B12, C, D3, E, H e K3, cloreto de colina, ferro, cobre, manganês, zinco, iodo e selênio.',
     TRUE,
     FALSE,

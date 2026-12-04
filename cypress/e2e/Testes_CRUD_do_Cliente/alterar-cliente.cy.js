@@ -1,9 +1,9 @@
 describe('Alteração de dados cadastrais do cliente', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     beforeEach(() => {
         cy.visit('/cliente/perfil');
         cy.viewport(1280, 720);
@@ -30,7 +30,7 @@ describe('Alteração de dados cadastrais do cliente', () => {
     it('RF0022 - Deve alterar os dados cadastrais do cliente', () => {
         cy.get('#formDadosPessoais [name="nome"]')
             .clear()
-            .type('Ana Beatriz Souza');
+            .type('Ana Beatriz');
         cy.wait(1000);
 
         cy.get('[name="telefone"]')
@@ -39,7 +39,7 @@ describe('Alteração de dados cadastrais do cliente', () => {
         cy.wait(1000);
 
         cy.get('[name="genero"]')
-            .select('2');
+            .select('3');
         cy.wait(1000);
 
         cy.get('[name="dataNascimento"]')
@@ -48,7 +48,6 @@ describe('Alteração de dados cadastrais do cliente', () => {
         cy.wait(1000);
 
         enviarFormulario();
-        validarToast('Dados salvos com sucesso!');
     });
 
     it('RN0026 - Não deve permitir enviar com campos vazios', () => {

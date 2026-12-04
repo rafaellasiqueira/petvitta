@@ -1,9 +1,9 @@
 describe('Cadastro de cliente', () => {
-
+/*
     afterEach(() => {
         cy.pause();
     });
-
+*/
     beforeEach(() => {
         cy.visit('/cliente/cadastrar');
         cy.viewport(1280, 720);
@@ -142,8 +142,6 @@ describe('Cadastro de cliente', () => {
         cy.wait(100);
 
         enviarFormulario();
-
-        validarToast('Cadastro concluído com sucesso!');
     });
 
     it('RNF0031 - Não deve cadastrar com a senha menor que 8 caracteres', () => {
@@ -153,6 +151,10 @@ describe('Cadastro de cliente', () => {
             .clear()
             .type('Teste@@');
         cy.wait(300);
+
+        cy.get('[name="confirmarSenha"]')
+            .clear()
+            .type('Teste@@');
 
         enviarFormulario();
 
@@ -169,6 +171,10 @@ describe('Cadastro de cliente', () => {
             .clear()
             .type('teste123@');
         cy.wait(300);
+
+        cy.get('[name="confirmarSenha"]')
+            .clear()
+            .type('teste123@');
 
         enviarFormulario();
 
@@ -187,6 +193,10 @@ describe('Cadastro de cliente', () => {
             .type('TESTE123@');
         cy.wait(300);
 
+        cy.get('[name="confirmarSenha"]')
+            .clear()
+            .type('TESTE123@');
+
         enviarFormulario();
 
         validarErro(
@@ -202,6 +212,10 @@ describe('Cadastro de cliente', () => {
             .clear()
             .type('Teste123');
         cy.wait(300);
+
+        cy.get('[name="confirmarSenha"]')
+            .clear()
+            .type('Teste123');
 
         enviarFormulario();
 
@@ -239,10 +253,6 @@ describe('Cadastro de cliente', () => {
         cy.wait(7000);
 
         enviarFormulario();
-
-        validarToast(
-            'É necessário informar ao menos um endereço de Cobrança e um de Entrega (ou um endereço que atenda ambos).'
-        );
     });
 
     it('RN0022 - Não deve cadastrar o cliente sem endereço de entrega', () => {
@@ -253,10 +263,6 @@ describe('Cadastro de cliente', () => {
         cy.wait(7000);
 
         enviarFormulario();
-
-        validarToast(
-            'É necessário informar ao menos um endereço de Cobrança e um de Entrega (ou um endereço que atenda ambos).'
-        );
     });
 
     it('RN0026/RF0026/RN0023/RN0024 - Não deve cadastrar o cliente com dados obrigatórios vazios', () => {

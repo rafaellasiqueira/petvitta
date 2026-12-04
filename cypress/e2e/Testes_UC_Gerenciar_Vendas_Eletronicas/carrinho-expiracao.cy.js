@@ -63,11 +63,7 @@ describe('Expiração e aviso do carrinho', () => {
         });
 
         cy.wait(6500);
+
         cy.visit('/cliente/carrinho');
-        cy.wait(5000);
-
-
-        cy.get('.btn-finalizar-a-compra').click();
-        cy.wait(500);
     });
 });

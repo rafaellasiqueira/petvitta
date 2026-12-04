@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "Auditoria")
+@Table(name = "auditoria")
 @Getter
 @Setter
 public class Auditoria {

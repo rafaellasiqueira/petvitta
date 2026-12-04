@@ -38,6 +38,78 @@ INSERT IGNORE INTO item_pedido (quantidade, pedido_id, variacao_produto_id) VALU
 INSERT IGNORE INTO pagamento (valor, cartao_compra_id, pedido_id)
 VALUES (516.92, @cartao_compra_id, @pedido_id);
 
+-- --------------------------------------------------------------
+-- Novo pedido | Cliente 1 | Compra: 03/12/2026
+-- ---------------------------------------------------------------
+
+SET @status_aprovado = (
+    SELECT id FROM status_pedido WHERE descricao = 'Aprovada'
+);
+
+-- Endereço de compra (só se o pedido ainda não existir)
+INSERT INTO endereco_compra
+(nome_identificacao, cep, logradouro, bairro, numero, cidade, pais,
+ observacoes, utilizado, cliente_id, tipo_endereco_id,
+ tipo_residencia_id, tipo_logradouro_id, estado_id)
+SELECT e.nome_identificacao, e.cep, e.logradouro, e.bairro, e.numero,
+       e.cidade, e.pais, e.observacoes, TRUE, e.cliente_id,
+       e.tipo_endereco_id, e.tipo_residencia_id,
+       e.tipo_logradouro_id, e.estado_id
+FROM endereco e
+         JOIN cliente c ON c.id = e.cliente_id
+WHERE c.email = 'ana.souza01@email.com'
+  AND NOT EXISTS (SELECT 1 FROM pedido p WHERE p.codigo = '903612')
+ORDER BY e.id
+    LIMIT 1;
+
+SET @endereco_compra_id = LAST_INSERT_ID();
+
+-- Cartão utilizado
+INSERT INTO cartao_compra
+(numero, nome_impresso, codigo_seguranca, utilizado, cliente_id, bandeira_id)
+SELECT ca.numero, ca.nome_impresso, ca.codigo_seguranca,
+       TRUE, ca.cliente_id, ca.bandeira_id
+FROM cartao ca
+         JOIN cliente c ON c.id = ca.cliente_id
+WHERE c.email = 'ana.souza01@email.com'
+  AND ca.preferencial = TRUE
+  AND NOT EXISTS (SELECT 1 FROM pedido p WHERE p.codigo = '903612')
+    LIMIT 1;
+
+SET @cartao_compra_id = LAST_INSERT_ID();
+
+-- Pedido
+INSERT INTO pedido
+(codigo, `data`, data_aprovacao, data_previsao_entrega, data_entrega,
+ subtotal, frete, desconto, total, cliente_id,
+ endereco_compra_id, status_pedido_id)
+SELECT '903612', NOW(), NOW(), DATE_ADD(NOW(), INTERVAL 7 DAY), NULL,
+       26.99, 7.00, 0.00, 33.99, c.id,
+       @endereco_compra_id, @status_aprovado
+FROM cliente c
+WHERE c.email = 'ana.souza01@email.com'
+  AND NOT EXISTS (SELECT 1 FROM pedido p WHERE p.codigo = '903612');
+
+-- Pega o id pelo código (funciona na 1ª e nas próximas execuções)
+SET @pedido_id = (SELECT id FROM pedido WHERE codigo = '903612');
+
+-- Item do pedido
+INSERT INTO item_pedido (quantidade, pedido_id, variacao_produto_id)
+SELECT 1, @pedido_id, vp.id
+FROM variacao_produto vp
+         JOIN produto pr ON pr.id = vp.produto_id
+WHERE pr.codigo_produto = '000173'
+  AND NOT EXISTS (SELECT 1 FROM item_pedido ip WHERE ip.pedido_id = @pedido_id)
+ORDER BY vp.id
+    LIMIT 1;
+
+-- Pagamento
+INSERT INTO pagamento (valor, cartao_compra_id, pedido_id)
+SELECT 33.99, @cartao_compra_id, @pedido_id
+    WHERE @pedido_id IS NOT NULL
+  AND @cartao_compra_id IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM pagamento pg WHERE pg.pedido_id = @pedido_id);
+
 -- ---------------------------------------------------------------
 -- Pedido 02 | Cliente 5 (variado) | Entrega: 10/02/2025
 -- ---------------------------------------------------------------

@@ -12,7 +12,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-@Table(name = "Conversa")
+@Table(name = "conversa")
 public class Conversa {
 
     @Id
