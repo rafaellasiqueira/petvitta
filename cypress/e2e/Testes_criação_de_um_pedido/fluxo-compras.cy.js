@@ -1,9 +1,9 @@
 describe('Testes de compra - PetVitta', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     beforeEach(() => {
         cy.viewport(1280, 720);
     });

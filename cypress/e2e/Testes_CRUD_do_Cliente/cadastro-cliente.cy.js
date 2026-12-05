@@ -1,9 +1,9 @@
 describe('Cadastro de cliente', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     beforeEach(() => {
         cy.visit('/cliente/cadastrar');
         cy.viewport(1280, 720);

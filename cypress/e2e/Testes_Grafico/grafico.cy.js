@@ -1,9 +1,9 @@
 describe('Gráfico', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     it('CT01 – Consulta de uma categoria em período válido, exibindo os totais mensais das vendas entregues.', () => {
         cy.visit('/admin/login');
         cy.viewport(1280, 720);

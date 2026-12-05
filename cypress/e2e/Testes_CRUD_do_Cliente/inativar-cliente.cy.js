@@ -1,9 +1,9 @@
 describe('Inativação de cliente', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     beforeEach(() => {
         cy.visit('/admin/clientes');
         cy.viewport(1280, 720);

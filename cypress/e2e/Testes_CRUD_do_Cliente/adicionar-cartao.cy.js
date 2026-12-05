@@ -1,9 +1,9 @@
 describe('Adicionar cartão', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     beforeEach(() => {
         cy.visit('/cliente/perfil');
         cy.viewport(1280, 720);

@@ -1,9 +1,9 @@
 describe('Validar Pagamento', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
+
     function validarToast(mensagem) {
         cy.get('#toast', {timeout: 6000})
             .should('be.visible')

@@ -64,7 +64,7 @@ ORDER BY e.id
 
 SET @endereco_compra_id = LAST_INSERT_ID();
 
--- Cartão utilizado
+-- Cartão utilizado 
 INSERT INTO cartao_compra
 (numero, nome_impresso, codigo_seguranca, utilizado, cliente_id, bandeira_id)
 SELECT ca.numero, ca.nome_impresso, ca.codigo_seguranca,

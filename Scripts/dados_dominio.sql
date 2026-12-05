@@ -200,4 +200,3 @@ INSERT IGNORE INTO status_troca (descricao) VALUES
 ('Item Enviado'),
 ('Item Recebido'),
 ('Trocado');
-

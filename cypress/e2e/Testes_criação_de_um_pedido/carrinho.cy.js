@@ -1,9 +1,8 @@
 describe('Carrinho de compras', () => {
-/*
+
     afterEach(() => {
         cy.pause();
     });
-*/
 
     function validarToast(mensagem) {
         cy.get('#toast', { timeout: 6000 })
