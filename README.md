@@ -179,16 +179,19 @@ gemini.api.key=sua_chave_gemini
 
 **2. Ativar o perfil `local`**
 
-- **IntelliJ:** *Run → Edit Configurations*, selecione `PetvittaApplication` e, no campo **Active profiles**, informe `local`. Se o campo não aparecer (IntelliJ Community), clique em *Modify options → Add VM options* e informe `-Dspring.profiles.active=local`.
-- **Terminal:**
-  ```bash
-  ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
-  ```
-  No Windows, use `mvnw.cmd` no lugar de `./mvnw`.
+- **IntelliJ**: acesse Run → Edit Configurations. Se já existir uma configuração para PetvittaApplication, selecione-a. Caso contrário, clique em New e adicione uma configuração do tipo Application com os seguintes dados:
+
+```properties
+Name: PetVitta Teste
+JRE: Java 21
+Main class: PetvittaApplication
+Program arguments: --spring.profiles.active=local,test
+```
+Clique em Apply e OK para salvar a configuração.
 
 **3. Executar**
 
-Execute a classe `PetvittaApplication` (ou o comando acima). A aplicação será iniciada em http://localhost:8080.
+Execute a classe `PetvittaApplication`. A aplicação será iniciada em http://localhost:8080.
 
 ### 4.6 Acessar
 
@@ -340,9 +343,9 @@ Teste:
 
 ---
 
-## 7. Testes end-to-end (Cypress)
+## 7. Testes end-to-end (Cypress) 
 
-Com a aplicação rodando em `http://localhost:8080` e o banco populado, rode no terminal:
+Com a aplicação rodando em `http://localhost:8080` e o banco populado e o node.js instalado, rode no terminal:
 
 ```bash
 npm install
